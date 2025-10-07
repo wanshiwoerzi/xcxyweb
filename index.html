@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Website</title>
+    <!-- <link rel="stylesheet" href="assets/css/styles.css" /> -->
+     <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+     <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <style>
+        body{
+            max-width: 100%;
+        }
+        #icon{
+            width: 5vw;
+        }
+        #icon-plus{
+            width:10vw;
+        }
+        .big_subtitle{
+            font-size: 6vw;
+            margin: 0;
+        }
+        .home_title{
+            font-size: 4vw;
+        }
+         .title{
+            display: flex;
+            flex-direction: column;
+            justify-content:center;
+            text-align: center;
+            align-items: center;
+            margin-top: 20px;
+         }
+        .home_data{
+            display: flex;
+            flex-direction: column;
+            justify-content:center;
+            text-align: center;
+            align-items: center;
+            /* padding: 10px;
+            gap: 20px; */
+        }
+         .about_data{
+            display: flex;
+            flex-direction: column;
+            justify-content:center;
+            text-align: center;
+            align-items: center;
+         }
+        .nav_list{
+            display: flex;
+
+            list-style: none;
+        }
+        .nav_bar{
+            display: flex;
+            position: fixed;
+            top: 0;
+            background-color: #fff;
+            justify-content: space-around;
+            align-items:  center;
+            max-width: 100%;
+            border-bottom:  2px solid #eee;
+        }
+        .nav_item{
+            margin: 1.5vw;
+            margin-right: 3vw;
+            font-size: 3vw;
+        }
+        .nav_logo{
+            font-size: 4vw;
+            font-weight: bold;
+            color: #6e57e0;
+            text-decoration: none;
+        }
+        .nav_link{
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #242424;
+            margin-left: 2vw;
+            max-block-size: 3vw;
+        }
+        #home_img{
+            width: 30vw;
+            height: auto;
+        }
+        #about_img{
+            width: 50vw;
+            height: auto;
+        }
+        .main{
+            padding: 10vw 10vw;
+        }
+        .container{
+            display: flex;
+            margin-top: 10vw;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10vw;
+            /* padding: 50px 20px; */
+        }
+        .container-low{
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 5vw;
+            /* padding: 50px 20px; */
+        }
+        .button_contract{
+            text-decoration: none;
+            font-size: 3vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            width: 30vw;
+            height: 10vw;
+            border-radius: 10px;
+            background-color: #6e57e0;
+        }
+        #work_img{
+            width:50vw;
+            border-radius: 0.5rem;
+            justify-self: center;
+        }
+        .swiper-slide{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            align-items: center;
+        }
+        .mySwiper{
+            position: relative;
+        }
+        .contract-box-up{
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 0;
+            border-bottom: 1px solid #eee;
+        }
+        .contract-box-left{
+            display: flex;
+            gap: 10px;
+        }
+        .footer{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #fff;
+            padding: 0;
+            width: 100%;
+            height: 80vw;
+            background-color: #6e57e0;
+        }
+        .scrollUp{
+            position: fixed;
+            width: 10vw;
+            height: 10vw;
+            right: 5vw;
+            bottom: 8vw;
+            /* display: flex; */
+            justify-content: center;
+            align-items: center;
+            border-radius: 10vw;
+            display: none;
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2, green, blue, alpha);
+            background-color: #6e57e0;
+        }
+        .scrollUp.shous-croll{
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <header class="scroll-header" id = "header"><!--顶部导航栏-->
+        <nav class="nav_bar">
+            <a href="javascript:alert('恭喜你发现了彩蛋!')" class="nav_logo">导航栏</a>
+            <div class="nav_menu" id="nav-menu"><!--菜单栏内容-->
+                <ul class="nav_list grid"><!--设置列表样式,网格排布-->
+                    <li class="nav_item">
+                        <a href="#home" class="nav_link">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="icon"><path fill="#6e57e0" d="M20,8h0L14,2.74a3,3,0,0,0-4,0L4,8a3,3,0,0,0-1,2.26V19a3,3,0,0,0,3,3H18a3,3,0,0,0,3-3V10.25A3,3,0,0,0,20,8ZM14,20H10V15a1,1,0,0,1,1-1h2a1,1,0,0,1,1,1Zm5-1a1,1,0,0,1-1,1H16V15a3,3,0,0,0-3-3H11a3,3,0,0,0-3,3v5H6a1,1,0,0,1-1-1V10.25a1,1,0,0,1,.34-.75l6-5.25a1,1,0,0,1,1.32,0l6,5.25a1,1,0,0,1,.34.75Z"></path></svg>
+                            <p>Home</p>
+                        </a>
+                    </li>
+                    <li class="nav_item">
+                        <a href="#about" class="nav_link">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="icon"><path fill="#6e57e0" d="M15.71,12.71a6,6,0,1,0-7.42,0,10,10,0,0,0-6.22,8.18,1,1,0,0,0,2,.22,8,8,0,0,1,15.9,0,1,1,0,0,0,1,.89h.11a1,1,0,0,0,.88-1.1A10,10,0,0,0,15.71,12.71ZM12,12a4,4,0,1,1,4-4A4,4,0,0,1,12,12Z"></path></svg>
+                            <p>About</p>
+                        </a>
+                    </li>
+                    <li class="nav_item">
+                        <a href="#work" class="nav_link">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="icon"><path fill="#6e57e0" d="M20,18H19V17a1,1,0,0,0-2,0v1H16a1,1,0,0,0,0,2h1v1a1,1,0,0,0,2,0V20h1a1,1,0,0,0,0-2Zm-7,2H6a1,1,0,0,1-1-1V5A1,1,0,0,1,6,4h5V7a3,3,0,0,0,3,3h3v3a1,1,0,0,0,2,0V9s0,0,0-.06a1.31,1.31,0,0,0-.06-.27l0-.09a1.07,1.07,0,0,0-.19-.28h0l-6-6h0a1.07,1.07,0,0,0-.28-.19.29.29,0,0,0-.1,0A1.1,1.1,0,0,0,12.06,2H6A3,3,0,0,0,3,5V19a3,3,0,0,0,3,3h7a1,1,0,0,0,0-2ZM13,5.41,15.59,8H14a1,1,0,0,1-1-1ZM8,8a1,1,0,0,0,0,2H9A1,1,0,0,0,9,8Zm5,8H8a1,1,0,0,0,0,2h5a1,1,0,0,0,0-2Zm1-4H8a1,1,0,0,0,0,2h6a1,1,0,0,0,0-2Z"></path></svg>
+                            <p>Work</p>
+                        </a>
+                    </li>
+                    <li class="nav_item">
+                        <a href="#contract" class="nav_link">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="icon"><path fill="#6e57e0" d="M20.34,9.32l-14-7a3,3,0,0,0-4.08,3.9l2.4,5.37h0a1.06,1.06,0,0,1,0,.82l-2.4,5.37A3,3,0,0,0,5,22a3.14,3.14,0,0,0,1.35-.32l14-7a3,3,0,0,0,0-5.36Zm-.89,3.57-14,7a1,1,0,0,1-1.35-1.3l2.39-5.37A2,2,0,0,0,6.57,13h6.89a1,1,0,0,0,0-2H6.57a2,2,0,0,0-.08-.22L4.1,5.41a1,1,0,0,1,1.35-1.3l14,7a1,1,0,0,1,0,1.78Z"></path></svg>
+                            <p>Contract</p>
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="home section" id="home" style="margin-bottom: 10vw;">
+            <div class="container">
+                <div class="home_img">
+                    <img src="/xcxyweb/终于上当了.jpg" id="home_img">
+                </div>
+                <div class="home_data">
+                    <h1 class="home_title">Hi,this is my Web.</h1>
+                    <h2 class="home_subtitle">A Small and Clean web.</h2>
+                    <p>It's amazing likes magic.</p>
+                    <a href="#Contract" class="button_contract">
+                        <span>Contract Me</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="icon"><path fill="#fff" d="M20.34,9.32l-14-7a3,3,0,0,0-4.08,3.9l2.4,5.37h0a1.06,1.06,0,0,1,0,.82l-2.4,5.37A3,3,0,0,0,5,22a3.14,3.14,0,0,0,1.35-.32l14-7a3,3,0,0,0,0-5.36Zm-.89,3.57-14,7a1,1,0,0,1-1.35-1.3l2.39-5.37A2,2,0,0,0,6.57,13h6.89a1,1,0,0,0,0-2H6.57a2,2,0,0,0-.08-.22L4.1,5.41a1,1,0,0,1,1.35-1.3l14,7a1,1,0,0,1,0,1.78Z"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section class="About section" id="about">
+            <div>
+                <div class="title">
+                    <h2 class="big_subtitle">About</h2>
+                    <h5 style="color: gray;">Introduce Myslef</h5>
+                </div>
+                <div class="container-low">
+                    <div class="home_data">
+                        <h3 style="font-size: 3vw;">对数学,计算机和编程颇感兴趣</h3>
+                        <p style="font-size: 3vw;">在Python,Html上略有研究</p>
+                        <a href="#Work" class="button_contract">Have a look
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="icon"><path fill="#fff" d="M17.71,11.29a1,1,0,0,0-1.42,0L13,14.59V7a1,1,0,0,0-2,0v7.59l-3.29-3.3a1,1,0,0,0-1.42,1.42l5,5a1,1,0,0,0,.33.21.94.94,0,0,0,.76,0,1,1,0,0,0,.33-.21l5-5A1,1,0,0,0,17.71,11.29Z"></path></svg>
+                        </a>
+                    </div>
+                    <div class="home_img">
+                        <img src="/xcxyweb/about.png" id="about_img">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="Work section" id="work">
+            <div>
+                <div class="title">
+                    <h2 class="big_subtitle">Works</h2>
+                    <h5 style="color: gray;">Recent Works</h5>
+                </div>
+                <div class="mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="/xcxyweb/work1.jpg" id="work_img">
+                            <h3>Godot小游戏</h3>
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="/xcxyweb/work2.jpg" id="work_img">
+                            <h3>pdf小工具</h3>
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="/xcxyweb/work3.jpg" id="work_img">
+                            <h3>个人网站</h3>
+                        </div>
+                    </div>
+
+                    <div class="swiper-button-next">
+                        <svg xmlns="http://www.w3.org/2000/svg" data-name="Layer 1" viewBox="0 0 24 24" id="icon"><path fill="#6e57e0" d="M17.92,11.62a1,1,0,0,0-.21-.33l-5-5a1,1,0,0,0-1.42,1.42L14.59,11H7a1,1,0,0,0,0,2h7.59l-3.3,3.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0l5-5a1,1,0,0,0,.21-.33A1,1,0,0,0,17.92,11.62Z"></path></svg>
+                    </div>
+                    <div class="swiper-button-prev">
+                        <svg xmlns="http://www.w3.org/2000/svg" data-name="Layer 1" viewBox="0 0 24 24" id="icon"><path fill="#6e57e0" d="M17,11H9.41l3.3-3.29a1,1,0,1,0-1.42-1.42l-5,5a1,1,0,0,0-.21.33,1,1,0,0,0,0,.76,1,1,0,0,0,.21.33l5,5a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42L9.41,13H17a1,1,0,0,0,0-2Z"></path></svg>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+        <br>
+        <section class="Contract" id="contract">
+            <div class="title">
+                <h2 class="big_subtitle">Contract</h2>
+                <h5 style="color: gray;">Keep in touch</h5>
+            </div>
+            <div class="contract-box-up">
+                <div class="contract-box-up">
+                    <div class="contract-box-left">
+                        <img src="/xcxyweb/qq_empty.svg" id="icon-plus">
+                        <div class="contract-box-up">
+                            <h2 class="big_subtitle">Call me</h2>
+                            <p class="home_title">2573421741</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="contract-box-up">
+                    <div class="contract-box-left">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="icon-plus"><path fill="#000" d="M12.71,16.29l-.15-.12a.76.76,0,0,0-.18-.09L12.2,16a1,1,0,0,0-.91.27,1.15,1.15,0,0,0-.21.33,1,1,0,0,0,1.3,1.31,1.46,1.46,0,0,0,.33-.22,1,1,0,0,0,.21-1.09A1,1,0,0,0,12.71,16.29ZM16,2H8A3,3,0,0,0,5,5V19a3,3,0,0,0,3,3h8a3,3,0,0,0,3-3V5A3,3,0,0,0,16,2Zm1,17a1,1,0,0,1-1,1H8a1,1,0,0,1-1-1V5A1,1,0,0,1,8,4h8a1,1,0,0,1,1,1Z"></path></svg>
+                        <div class="contract-box-up">
+                            <h2 class="big_subtitle">Phone</h2>
+                            <p class="home_title">182********</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contract-box-up">
+                    <div class="contract-box-left">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="icon-plus"><path fill="#000" d="M18,4.48a8.45,8.45,0,0,0-12,12l5.27,5.28a1,1,0,0,0,1.42,0L18,16.43A8.45,8.45,0,0,0,18,4.48ZM16.57,15,12,19.59,7.43,15a6.46,6.46,0,1,1,9.14,0ZM9,7.41a4.32,4.32,0,0,0,0,6.1,4.31,4.31,0,0,0,7.36-3,4.24,4.24,0,0,0-1.26-3.05A4.3,4.3,0,0,0,9,7.41Zm4.69,4.68a2.33,2.33,0,1,1,.67-1.63A2.33,2.33,0,0,1,13.64,12.09Z"></path></svg>
+                        <div class="contract-box-up">
+                            <h2 class="big_subtitle">Location</h2>
+                            <p class="home_title">桂林 Gult</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <section>
+        <div class="footer">
+            <div class="big_subtitle">A Simple and Clear Web</div>
+            <p>Frontend Developer</p>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <div class="big_subtitle">Thanks for Watch!</div>
+        </div>
+    </section>
+    <a href="#e" class="scrollUp" id="scroll-up">
+        <svg xmlns="http://www.w3.org/2000/svg" data-name="Layer 1" viewBox="0 0 24 24" id="icon"><path fill="#fff" d="M17.71,11.29l-5-5a1,1,0,0,0-.33-.21,1,1,0,0,0-.76,0,1,1,0,0,0-.33.21l-5,5a1,1,0,0,0,1.42,1.42L11,9.41V17a1,1,0,0,0,2,0V9.41l3.29,3.3a1,1,0,0,0,1.42,0A1,1,0,0,0,17.71,11.29Z"></path></svg>
+    </a>
+    <script>
+        var swiper_work = new Swiper('.mySwiper',{
+            cssMode: true,
+            loop: true,
+
+            navigation:{
+                nextEl:".swiper-button-next",
+                prevEl:".swiper-button-prev",
+            },
+
+            pagination:{
+                el:".swiper-pagination",
+                clickable: true,
+            },
+        });
+    </script>
+</body>
+<script>
+    function scrollUp(){
+        const scrollUpUp = document.getElementById('scroll-up');
+        if(this.scrollY >= 300) scrollUpUp.classList.add('show-scroll');
+        else scrollUpUp.classList.remove('show-scroll');
+    }
+    window.addEventListener('scroll',scrollUp)
+</script>
+</html>
